@@ -451,6 +451,7 @@
   .li-body { display: grid; gap: 12px; padding: 0 0 14px; }
   /* buttons: ShopCall's pills (11/03): the main one filled in the part's colour, the others a ring of it */
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .two.acts { display: flex; flex-wrap: wrap; } .two.acts > button.pill { flex: 1 1 auto; width: auto; min-width: calc((100% - 10px) / 2); max-width: 100%; }   /* Send takes the whole row when half is too narrow for it, Cancel goes under it */
   button.pill { font: 600 16px Montserrat, sans-serif; min-height: 50px; border-radius: 999px; cursor: pointer; padding: 0 16px; border: 2px solid var(--pc, var(--border-strong)); color: var(--fg); background: transparent; width: 100%; }
   button.pill.main { background: var(--pc, var(--fg)); color: var(--pcd, var(--bg-base)); }
   button[disabled] { opacity: .5; cursor: default; }
@@ -641,7 +642,7 @@
         '<label for="f-out">Left<input class="field" id="f-out" type="time" value="' + esc(f.out) + '" onchange="ME.set(\'out\', this.value)"></label></div>';
     return '<section class="well pc-punch" id="me-miss" aria-labelledby="h-miss">' + head(f.punchId ? 'Forgot to punch out' : 'I missed a punch') + body +
       '<label for="f-note">Anything the office should know (optional)<textarea class="field" id="f-note" maxlength="200" oninput="ME.set(\'note\', this.value)">' + esc(f.note) + '</textarea></label>' +
-      '<div class="two"><button type="button" class="pill main" onclick="ME.send()"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Sending…' : 'Send to the office') + '</button>' +
+      '<div class="two acts"><button type="button" class="pill main" onclick="ME.send()"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Sending…' : 'Send to the office') + '</button>' +
       '<button type="button" class="pill" onclick="ME.close()"' + (S.busy ? ' disabled' : '') + '>Cancel</button></div>' + resHtml() + '</section>';
   }
   const resHtml = () => S.res ? '<div class="res ' + (S.res.ok ? 'ok' : 'bad') + '" role="status">' + esc(S.res.text) + '</div>' : '';
