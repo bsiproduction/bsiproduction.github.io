@@ -15,8 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   Console themes — docs/ui-standards.md §4. GRAPHITE IS CANONICAL. ahm is
-   UNTESTED until Settings ships a theme switcher: do not tune it. daylight got
+   Console themes — docs/ui-standards.md §4. GRAPHITE IS CANONICAL. 2026-10-08: tungsten, worklight, festival (dark) and callsheet (light) from
+   the theme pitch (Tristan's four picks), each measured by tools/theme-contrast-test.js; a light theme is also listed in UiStyles' LIGHT HEADERS selectors. ahm is
+   UNTESTED until Settings ships a theme switcher: do not tune it (one exception: its danger, audit B-10, 2026-10-08). daylight got
    its page stones and readable header on 9/25 (Tristan's call), its white header
    with a stone edge and its department colours on 9/29 ("C"); the rest of it
    follows the suite's shared light values (kit/design/tokens.json).
@@ -62,11 +63,23 @@
      ride their parent's (inventory / gigs), so a scan lands on a familiar frame */
   --v-wall: #E8D8B0; --v-wall-deep: #2E2A1E;   /* travertine */
   --v-subrentals: #C9D6E8; --v-subrentals-deep: #262B33;   /* moonstone */
+  --v-installs: #9696A2; --v-installs-deep: #26262D;   /* slate (Installs, 2026-10-02): 19.2 from the nearest fixed hue (danger), 12.6 from the nearest page (the pastel band is full; the closest existing pair is 11.3) */
+  --v-walls: #C880B0; --v-walls-deep: #33242D;   /* kunzite (LED walls, Tristan picked it 10/2 from four, design/walls-2026-10-02/hues.png): 19.8 from danger, 13.2 from Shop Board */
+  --v-news: #B9946E; --v-news-deep: #302819;   /* tiger's eye (News, 2026-10-04): 15.0 ΔE00 from the nearest page (config), every brighter hue sits on warn or calendar; the band is full */
+  --v-reports: #8FB3C4; --v-reports-deep: #1E2A30;   /* labradorite (Reports, round 5): 16.2 from moonstone, 16.5 from pewter */
   /* R3.5 (2026-09-28): the desk tools reached from the Desk menu get their own hue (they borrowed Today's). Measured like the
      rest: ≥ ΔE00 17 from warn, danger, done, ok, link and every tape; ≥ 12 from every other page hue */
   --v-config: #C6ADA9; --v-config-deep: #332A29;   /* morganite (a dusty rose-taupe): 17.4 from the nearest fixed hue, 13.2 from errors */
   --v-registry: #AA9BD4; --v-registry-deep: #29263A;   /* iolite (a grey violet): 17.6 from link, 12.2 from gigs */
   --v-patches: #BDA9C6; --v-patches-deep: #2D2733;   /* lepidolite (Patch, 2026-09-27 proposal): 19.9 from white tape, 11.9 from rose quartz */
+  --v-roster: #CEA0AC; --v-roster-deep: #352529;   /* dusty rose (Roster, 10/19, Tristan picked it from two): 17 from the nearest meaning colour, 9.5 from Config; ahm inherits it */
+  --v-leaders: #F7CB58; --v-leaders-deep: #2E2202;   /* trophy gold (Leaderboard, 10/26, Tristan picked it from four): 10.8 from warn, the closest call; never used for a warning */
+  --v-gignotes: #AAB26E; --v-gignotes-deep: #262817;   /* epidote (Gig notes, 10/30; design/gig-notes-2026-10-30/palette.js): 15.8 from yellow tape, 10.9 from calendar, the closest calls */
+  --v-advance: #F1D0B7; --v-advance-deep: #352211;   /* sunstone (Advance sheets, 11/11; its own colour, Tristan: "so its not piggybacking off of gig's color"): 16.0 from white tape, 10.1 from travertine (Wall), the closest calls */
+  /* PEOPLE (2026-10-26, Tristan picked them with the Leaderboard's trophy gold): one colour per staff member, the slot named by Config
+     PEOPLE_COLORS (danny:1, will:2, tristan:3, mike:4). Same OKLCH hue in every theme, one lightness for all (nobody louder). Always a
+     ROUND mark beside the name (tapes are square). Made by design/leaderboard-2026-10-26/palette/palettes.js; >= 3:1 on every card. */
+  --who-1: #F29DDE; --who-2: #28D6DF; --who-3: #FFA177; --who-4: #9ECF75; --who-none: #7D848C;
   /* DEPARTMENTS (crew calls, 2026-09-28, Tristan: "sorted by department into different colors"): identity on the crew day
      timeline's bars and the role marks beside them, never on status. A categorical set checked with the dataviz validator on
      --bg-raised (lightness band, chroma, CVD and normal-vision separation of neighbours, >= 3:1 contrast: all pass in this
@@ -102,8 +115,10 @@
   --fg: #F1F4F4;       --fg-muted: #B2C1C3;   --fg-faint: #8FA3A6;
   --border: #2F3C3F;   --border-strong: #3C4B4F;
   --accent: #4FC3E8;   --accent-fg: #04191F;
-  --warn: #F2A93B;     --ok: #5CCB8F;         --danger: #E5524A;   --info: #4FC3E8;
-  --warn-fg: #1A1200;  --danger-fg: #FFFFFF;
+  /* audit B-10 (2026-10-08): danger was #E5524A, 3.78:1 on a well ("double-booked" on Crew calls); now graphite's value, 5.24:1 on a
+     well, 5.87 on the floor, 4.43 on the hero; armed danger buttons take graphite's dark words on it (white was 2.7:1) */
+  --warn: #F2A93B;     --ok: #5CCB8F;         --danger: #F27A72;   --info: #4FC3E8;
+  --warn-fg: #1A1200;  --danger-fg: #0B0C0E;
   --done: #3FC9B4;     --done-fg: #04211C;
   /* hairlines ON the hero surface: --border-strong vanished on it (round 2 step 5) */
   --border-hero: #415156; --border-strong-hero: #4E6066;
@@ -116,7 +131,9 @@
 [data-theme="daylight"] {
   /* ---- light; same roles, same meanings ---- */
   --bg-base: #F4F5F6;  --bg-raised: #FFFFFF;  --bg-sunken: #E9EBEE;
-  --fg: #17191C;       --fg-muted: #4E545C;   --fg-faint: #646A73;
+  /* audit B-10 (2026-10-08): muted was #4E545C; a pill's count draws it at 80% (UiStyles .seg button .num) and that was 4.30:1 on
+     the floor ("4/20" on the pull's department chips); #454A51 is 4.84:1 there at 80%, 8.2:1 at full */
+  --fg: #17191C;       --fg-muted: #454A51;   --fg-faint: #646A73;
   --border: #D9DCE1;   --border-strong: #C3C8CF;
   --accent: #2F6FA8;   --accent-fg: #FFFFFF;
   /* the suite's shared light values (kit/design/tokens.json): the old warn / ok / done were 3.5–4.1:1 on white */
@@ -155,9 +172,18 @@
   --v-orders: #273311; --v-orders-deep: #B8C4A6;   /* prehnite · ink 13.4:1 on white, 7.3:1 on the stone, 21.2 from black tape */
   --v-wall: #3A2C01; --v-wall-deep: #E8D8B0;   /* travertine · ink 13.6:1 on white, 9.7:1 on the stone, 21.6 from black tape */
   --v-patches: #4F3858; --v-patches-deep: #BDA9C6;   /* lepidolite · ink 10.3:1 on white, 4.7:1 on the stone, 17 from black tape */
+  --v-walls: #4E1A3E; --v-walls-deep: #C880B0;   /* kunzite · ink on white and on the stone */
+  --v-installs: #2F2F45; --v-installs-deep: #9696A2;   /* slate · ink on white and on the stone: see the round's handoff */
+  --v-news: #3E2A14; --v-news-deep: #B9946E;   /* tiger's eye · ink 13.6:1 on white, 4.9:1 on the stone */
+  --v-reports: #1F3A4A; --v-reports-deep: #8FB3C4;   /* labradorite · ink 11.9:1 on white, 5.3:1 on the stone */
   --v-subrentals: #2E407C; --v-subrentals-deep: #C9D6E8;   /* moonstone · ink 9.8:1 on white, 6.7:1 on the stone, 17.1 from black tape */
   --v-config: #432420; --v-config-deep: #C6ADA9;   /* morganite · ink 13.9:1 on white, 6.6:1 on the stone, 17.9 from black tape */
   --v-registry: #341D5C; --v-registry-deep: #AA9BD4;   /* iolite · ink 14.2:1 on white, 5.7:1 on the stone, 17.1 from black tape */
+  --v-roster: #612D39; --v-roster-deep: #E5ADB7;   /* dusty rose ink (Roster, 10/19) · 22 from the nearest meaning colour, 10.0 from Config */
+  --v-leaders: #866300; --v-leaders-deep: #F6EACE;   /* trophy gold ink (Leaderboard, 10/26) */
+  --v-gignotes: #295401; --v-gignotes-deep: #DDEED4;   /* epidote ink (Gig notes, 10/30): 16.0 from ok, 11.4 from calendar */
+  --v-advance: #654C3F; --v-advance-deep: #FEE1D2;   /* sunstone ink (Advance sheets, 11/11): 18.4 from the nearest meaning colour, 12.8 from the nearest page */
+  --who-1: #953A83; --who-2: #007A85; --who-3: #A53E00; --who-4: #417300; --who-none: #646A73;   /* PEOPLE (2026-10-26): the same hues, deep for a light card */
   /* DEPARTMENTS on light (2026-09-29, Tristan: "yes" to tuning them): each keeps its Dark hue and sits where the bar is >= 3:1
      on white AND carries the dark body text at >= 4.5:1 (the bar's words are --fg on Light: UiStyles "LIGHT HEADERS" block).
      Dataviz validator on white, in this order: lightness band, chroma, adjacent CVD (worst 9.8 deutan) and normal-vision
@@ -165,6 +191,193 @@
      (Dark's Audio / Video 9.8): the department is always named beside its colour. Other stays a neutral grey, as in Dark.
      Re-measure with node design/light-headers-2026-09-29/tools/depts.js */
   --dept-audio: #4796F7; --dept-lighting: #959A20; --dept-video: #8F83E9; --dept-staging: #4EA72B; --dept-management: #E86191; --dept-other: #7C8289;
+  color-scheme: light;
+}
+[data-theme="tungsten"] {
+  /* ---- TUNGSTEN (Tristan's pick from the 2026-10-08 theme pitch; second cut 13:55 after "looks like a filter over graphite"): a 3200K key
+     light and a cool fill. The floor is a deep warm brown, the wells a clear step up, and the hero is LIT (a lamp on the desk): three tiers
+     further apart than graphite's. Whites are lamp-coloured, tracks and hairlines brass, links a pale blue fill so they still read as links
+     against the warmth; warn a hotter amber. The halogen spill on the hero and the top of the page is UiStyles' [data-theme="tungsten"] rules.
+     Page stones: its own brass-cast set (tools/theme-stones.js). Measured by tools/theme-contrast-test.js. ---- */
+  --bg-base: #110C05;  --bg-raised: #241B0F;  --bg-sunken: #080502;
+  --fg: #FFF7EC;       --fg-muted: #E8D6B6;   --fg-faint: #B9A581;   /* round 2 (Tristan): "text more white": the lamp tint is a hint now, not a colour (was #FFE9C4 / #D6B98A / #A08A62) */
+  --border: #3A2C18;   --border-strong: #54412A;
+  --accent: #93C3F2;   --accent-fg: #0A1724;
+  --warn: #FFA114;     --ok: #8ADA9F;         --danger: #FF8A7A;   --info: #93C3F2;
+  --warn-fg: #1A1200;  --danger-fg: #0B0C0E;
+  --done: #4FD0B6;     --done-fg: #04211C;
+  --border-hero: #7A6240; --border-strong-hero: #8E744E;
+  --surface-hero: #4A3A22; --surface-queue: #1C150B; --surface-ref: #140F07;
+  --phase-prep: #110C05; --phase-prep-fg: #D6B98A; --phase-prep-edge: #A08A62;
+  --phase-out: #C2A270;  --phase-out-fg: #110C05;
+  --phase-intake: #5A4628; --phase-intake-fg: #F6EAD4;
+  --meter-lit: #FFF7EC; --meter-off: #5A4628; --meter-off-hero: #7A6240; --field-edge: #54412A;
+  /* its own page stones (tools/theme-stones.js, 2026-10-08): the Mineral hues cast to this theme, each >= 15 dE00 from its meaning colours
+     and every tape, >= 8 from the other pages (hue / deep tint). Regenerate with node tools/theme-stones.js --write */
+  --v-today: #C1A995; --v-today-deep: #46280C;
+  --v-gigs: #DAA0CE; --v-gigs-deep: #42243D;
+  --v-projects: #F2C3A2; --v-projects-deep: #47270F;
+  --v-board: #F0BECB; --v-board-deep: #49222E;
+  --v-inventory: #AFB094; --v-inventory-deep: #333308;
+  --v-approvals: #C0A5B6; --v-approvals-deep: #44233A;
+  --v-errors: #E7958C; --v-errors-deep: #4A2320;
+  --v-calendar: #D6D09B; --v-calendar-deep: #363106;
+  --v-tasks: #9AB6A4; --v-tasks-deep: #0F3924;
+  --v-notes: #ABB66A; --v-notes-deep: #2F340B;
+  --v-feedback: #D3C4A9; --v-feedback-deep: #3F2D04;
+  --v-orders: #CAD2B5; --v-orders-deep: #2D340D;
+  --v-wall: #EAC892; --v-wall-deep: #402C05;
+  --v-subrentals: #D8C1FE; --v-subrentals-deep: #362849;
+  --v-installs: #DDC4E2; --v-installs-deep: #3E2643;
+  --v-walls: #D6B5AF; --v-walls-deep: #4A231E;
+  --v-news: #D5A27B; --v-news-deep: #47280E;
+  --v-reports: #91B6B8; --v-reports-deep: #01383A;
+  --v-config: #F7BFAD; --v-config-deep: #4A2419;
+  --v-registry: #D999AB; --v-registry-deep: #49222E;
+  --v-patches: #F9ABCC; --v-patches-deep: #472333;
+  --v-roster: #D9A7A9; --v-roster-deep: #4A2226;
+  --v-leaders: #C2AA83; --v-leaders-deep: #402C05;
+  --v-gignotes: #B6B07C; --v-gignotes-deep: #363105;
+  --v-advance: #E2C8B5; --v-advance-deep: #46280D;
+  color-scheme: dark;
+}
+[data-theme="worklight"] {
+  /* ---- WORKLIGHT (Tristan's pick, 2026-10-08): the blue clip lights backstage. Near-black navy, an electric blue for links, cool white
+     words; the attention colours a step warmer so they separate from the blue field. Page stones: graphite's. ---- */
+  --bg-base: #06101F;  --bg-raised: #0C1A30;  --bg-sunken: #030A16;
+  --fg: #EAF1FF;       --fg-muted: #AEBDD9;   --fg-faint: #7A8EB0;
+  --border: #16294B;   --border-strong: #243C6E;
+  --accent: #4DA3FF;   --accent-fg: #021026;
+  --warn: #FFB13B;     --ok: #4FD08F;         --danger: #FF8A82;   --info: #4DA3FF;
+  --warn-fg: #1A1200;  --danger-fg: #0B0C0E;
+  --done: #3BD0BE;     --done-fg: #04211C;
+  --border-hero: #35588F; --border-strong-hero: #4870AE;
+  --surface-hero: #14305C; --surface-queue: #0A1628; --surface-ref: #081220;
+  --phase-prep: #06101F; --phase-prep-fg: #AEBDD9; --phase-prep-edge: #7A8EB0;
+  --phase-out: #8FAEDC;  --phase-out-fg: #06101F;
+  --phase-intake: #1E3A66; --phase-intake-fg: #D5E2F7;
+  --meter-lit: #4DA3FF; --meter-off: #243C6E; --meter-off-hero: #35588F; --field-edge: #2B4C86;   /* round 2 (10/8 evening): the lit meter is the clip light itself; field edges a step bluer */
+  /* its own page stones (tools/theme-stones.js, 2026-10-08): the Mineral hues cast to this theme, each >= 15 dE00 from its meaning colours
+     and every tape, >= 8 from the other pages (hue / deep tint). Regenerate with node tools/theme-stones.js --write */
+  --v-today: #D5DA9D; --v-today-deep: #272908;
+  --v-gigs: #BFB0F7; --v-gigs-deep: #28213C;
+  --v-projects: #F6CAB1; --v-projects-deep: #3A1F0E;
+  --v-board: #FBB0E6; --v-board-deep: #361C2F;
+  --v-inventory: #BCDEC5; --v-inventory-deep: #102D1B;
+  --v-approvals: #C3AAC8; --v-approvals-deep: #311E35;
+  --v-errors: #F29798; --v-errors-deep: #3B1C1C;
+  --v-calendar: #AEBA97; --v-calendar-deep: #222A0D;
+  --v-tasks: #74DCFE; --v-tasks-deep: #002C38;
+  --v-notes: #BFE0AB; --v-notes-deep: #1C2C12;
+  --v-feedback: #A9BF6E; --v-feedback-deep: #232A0C;
+  --v-orders: #9DBEA5; --v-orders-deep: #112D1A;
+  --v-wall: #D2C3A0; --v-wall-deep: #312504;
+  --v-subrentals: #B7CBFF; --v-subrentals-deep: #1C253F;
+  --v-installs: #DCCBF6; --v-installs-deep: #2B203B;
+  --v-walls: #F0C7D7; --v-walls-deep: #391B28;
+  --v-news: #CCAE94; --v-news-deep: #38200A;
+  --v-reports: #91BCCA; --v-reports-deep: #012C36;
+  --v-config: #DD9FB8; --v-config-deep: #391B28;
+  --v-registry: #B1B0D3; --v-registry-deep: #25223E;
+  --v-patches: #D19EE2; --v-patches-deep: #301E36;
+  --v-roster: #DAB0B3; --v-roster-deep: #3B1B20;
+  --v-leaders: #E9D38F; --v-leaders-deep: #2F2605;
+  --v-gignotes: #CDC972; --v-gignotes-deep: #2A2806;
+  --v-advance: #E2A47E; --v-advance-deep: #391F0D;
+  color-scheme: dark;
+}
+[data-theme="festival"] {
+  /* ---- FESTIVAL (Tristan's pick, 2026-10-08; the pitch's dare): the LED wall. Pure black, white words, a magenta link, and every page's
+     stone at full strength instead of a pastel (the one theme that breaks the pastel-frame rule on purpose; the page's name and icon still
+     carry it). Attention colours brightened to keep up. Orange Today stone next to amber warn is the known clash: the words always say which. ---- */
+  --bg-base: #000000;  --bg-raised: #101010;  --bg-sunken: #000000;
+  --fg: #FFFFFF;       --fg-muted: #C2C2C2;   --fg-faint: #8C8C8C;
+  --border: #262626;   --border-strong: #3F3F3F;
+  --accent: #FF5CF0;   --accent-fg: #1A0018;
+  --warn: #FFB300;     --ok: #3DFF9A;         --danger: #FF5A5A;   --info: #FF5CF0;
+  --warn-fg: #1A1200;  --danger-fg: #0B0C0E;
+  --done: #2EF2DE;     --done-fg: #04211C;
+  --border-hero: #3A3A3A; --border-strong-hero: #555555;
+  --surface-hero: #1A1A1A; --surface-queue: #0B0B0B; --surface-ref: #070707;
+  --phase-prep: #000000; --phase-prep-fg: #C2C2C2; --phase-prep-edge: #8C8C8C;
+  --phase-out: #9A9A9A;  --phase-out-fg: #000000;
+  --phase-intake: #333333; --phase-intake-fg: #E0E0E0;
+  --meter-lit: #FFFFFF; --meter-off: #3D3D3D; --meter-off-hero: #474747; --field-edge: #3F3F3F;
+  /* the stones at full strength, each with a deep tint for the header */
+  --v-today: #FF7A00; --v-today-deep: #2A1200;
+  --v-gigs: #94A4F6; --v-gigs-deep: #232955;   /* softer periwinkle (Tristan 10/19 in Festival: "the purple is very dark"; was #7C6FFF / #15123A): 8.2 from Sub-rentals, 15.2 from a meaning colour */
+  --v-projects: #FF6A48; --v-projects-deep: #331008;
+  --v-board: #FF5FAE; --v-board-deep: #33102A;
+  --v-inventory: #2EE07A; --v-inventory-deep: #063A1E;
+  --v-approvals: #C86BFF; --v-approvals-deep: #2A0F40;
+  --v-errors: #FF4D6D; --v-errors-deep: #3A0B14;
+  --v-calendar: #B7FF2E; --v-calendar-deep: #28380A;
+  --v-tasks: #2ED3FF; --v-tasks-deep: #083540;
+  --v-notes: #A3AEBA; --v-notes-deep: #1E2429;
+  --v-feedback: #D4FF4D; --v-feedback-deep: #2E3A0E;
+  --v-orders: #8FD66B; --v-orders-deep: #1E3012;
+  --v-wall: #FFD24D; --v-wall-deep: #3A2E08;
+  --v-subrentals: #7FB3FF; --v-subrentals-deep: #10203A;
+  --v-installs: #A8A8BC; --v-installs-deep: #24242E;
+  --v-walls: #FF6AD5; --v-walls-deep: #3A1030;
+  --v-news: #FFB266; --v-news-deep: #3A2210;
+  --v-reports: #5FC8E8; --v-reports-deep: #0F2F3A;
+  --v-patches: #C79BFF; --v-patches-deep: #2A1A3A;
+  --v-config: #FF9A8A; --v-config-deep: #3A1A14;
+  --v-registry: #B49BFF; --v-registry-deep: #241A3A;
+  --v-roster: #FFA7BF; --v-roster-deep: #3C1823;   /* dusty rose (Roster, 10/19) · 21 from the nearest meaning colour, 14.4 from Config */
+  --v-leaders: #F7CB58; --v-leaders-deep: #2E2202;   /* trophy gold (Leaderboard, 10/26), graphite's */
+  --v-gignotes: #A3C003; --v-gignotes-deep: #1E2501;   /* epidote at full strength (Gig notes, 10/30): 17.9 from yellow tape, 12.6 from orders */
+  --v-advance: #F8DACA; --v-advance-deep: #3A1E0E;   /* sunstone (Advance sheets, 11/11): 24.6 from the nearest meaning colour, 17.7 from the nearest page */
+  color-scheme: dark;
+}
+[data-theme="callsheet"] {
+  /* ---- CALL SHEET (Tristan's pick, 2026-10-08): the printed call sheet on the production desk. Cream paper, near-black ink, pen blue for
+     links, a dark red pen for danger. A LIGHT theme: it takes daylight's rules (UiStyles' [data-theme="daylight"] selectors list it too), its
+     page stones as ink + pastel, and its department colours; the meaning colours a shade darker than daylight's for the cream. ---- */
+  --bg-base: #F6F1E6;  --bg-raised: #FFFDF8;  --bg-sunken: #ECE5D6;
+  --fg: #1C1A16;       --fg-muted: #4F4A41;   --fg-faint: #6F695D;
+  --border: #DDD4C2;   --border-strong: #BDB29B;
+  --accent: #1F4F8F;   --accent-fg: #FFFFFF;
+  --warn: #855300;     --ok: #176B3F;         --danger: #B3261E;   --info: #1F4F8F;
+  --warn-fg: #FFFFFF;  --danger-fg: #FFFFFF;
+  --done: #11665B;     --done-fg: #FFFFFF;
+  --border-hero: #D1C7B2; --border-strong-hero: #BDB29B;
+  --surface-hero: #FFFDF8; --surface-queue: #FAF6EC; --surface-ref: #F8F3E8;
+  --phase-prep: #5B4FC4; --phase-prep-fg: #F0EDFF; --phase-prep-edge: #5B4FC4;
+  --phase-out: #2F6FC8;  --phase-out-fg: #F3F7FE;
+  --phase-intake: #176F7B; --phase-intake-fg: #EAF7F9;
+  --meter-lit: #3A3028; --meter-off: #CFC4AC; --meter-off-hero: #CFC4AC; --field-edge: #BDB29B;
+  --meter-truck: #C94F8C;
+  --dept-audio: #4796F7; --dept-lighting: #959A20; --dept-video: #8F83E9; --dept-staging: #4EA72B; --dept-management: #E86191; --dept-other: #7C8289;
+  --who-1: #953A83; --who-2: #007A85; --who-3: #A53E00; --who-4: #417300; --who-none: #646A73;   /* PEOPLE (2026-10-26): the same hues, deep for a light card */
+  /* its own page stones (tools/theme-stones.js, 2026-10-08): the Mineral hues cast to this theme, each >= 15 dE00 from its meaning colours
+     and every tape, >= 8 from the other pages (ink / pastel, as daylight). Regenerate with node tools/theme-stones.js --write */
+  --v-today: #343409; --v-today-deep: #D4D5A7;
+  --v-gigs: #5E2E69; --v-gigs-deep: #E3C5EA;
+  --v-projects: #471E0B; --v-projects-deep: #F4C5B2;
+  --v-board: #530525; --v-board-deep: #F4C1CD;
+  --v-inventory: #19321C; --v-inventory-deep: #B8DCBA;
+  --v-approvals: #553145; --v-approvals-deep: #EFC2D9;
+  --v-errors: #752728; --v-errors-deep: #F6C2BF;
+  --v-calendar: #3C4D03; --v-calendar-deep: #C9D8AD;
+  --v-tasks: #01332F; --v-tasks-deep: #A4DED7;
+  --v-notes: #113C01; --v-notes-deep: #BEDBB5;
+  --v-feedback: #404A2B; --v-feedback-deep: #C9D8AD;
+  --v-orders: #4F4502; --v-orders-deep: #DAD3A5;
+  --v-wall: #3C2700; --v-wall-deep: #E7CDA5;
+  --v-subrentals: #2C1C5D; --v-subrentals-deep: #CFCBF7;
+  --v-installs: #391F42; --v-installs-deep: #E1C5EC;
+  --v-walls: #541341; --v-walls-deep: #EEC2DC;
+  --v-news: #5B3D2C; --v-news-deep: #F2C7AE;
+  --v-reports: #014D5E; --v-reports-deep: #A5DBEC;
+  --v-config: #412022; --v-config-deep: #F6C2C3;
+  --v-registry: #4A3D60; --v-registry-deep: #D7C9F3;
+  --v-patches: #4A1852; --v-patches-deep: #E4C5E9;
+  --v-roster: #6F2A3D; --v-roster-deep: #F5C1CB;
+  --v-leaders: #4A3D1E; --v-leaders-deep: #E2CFA5;
+  --v-gignotes: #213104; --v-gignotes-deep: #C6D9AF;
+  --v-advance: #6A2600; --v-advance-deep: #F4C5B2;
   color-scheme: light;
 }
 </style>
@@ -362,7 +575,7 @@
   function selfHtml() {
     const me = S.m.me;
     if (!me.phone) return '<div class="ck-card"><div class="ck-name">Hi ' + esc(me.name.split(' ')[0]) + '</div>' + (me.calls[0] ? '<div class="ck-call">' + me.calls.map(c => esc(c.gig) + ' · ' + esc(c.role) + ' · called ' + t12(c.call)).join('<br>') + '</div>' : '') + '<div class="ck-call">You punch in on the gig iPad with your TimeClock ID.</div></div>';
-    S.who = S.who || { person: { first: me.name.split(' ')[0] }, open: me.open, calls: me.calls };
+    S.who = S.who || withQueue('', { person: { first: me.name.split(' ')[0] }, open: me.open, calls: me.calls });
     return whoHtml();
   }
   function doneHtml() { return '<div class="ck-done" role="status"><div class="tick" aria-hidden="true"></div><div class="big">' + esc(S.done.direction === 'in' ? 'In at ' : 'Out at ') + t12(S.done.at.slice(11)) + '</div><div class="ck-who">' + esc(S.done.person) + '</div><div class="ck-call">' + esc(S.done.gig) + '</div></div>'; }
@@ -403,7 +616,7 @@
     clearTimeout(S.timer);
     if (k === 'clear') S.code = ''; else if (k === 'back') S.code = S.code.slice(0, -1); else if (S.code.length < 6) S.code += k;
     S.msg = ''; draw();
-    if (S.code.length === 6) { S.busy = true; draw(); lookup(S.code).then(r => { S.busy = false;
+    if (S.code.length === 6) { S.busy = true; draw(); const code = S.code; lookup(code).then(r => withQueue(code, r)).then(r => { S.busy = false;
       if (!r.ok) { S.msg = r.error; S.code = ''; draw(); reset(3000); return; }
       S.who = r; draw(); reset(60000); }).catch(err => { S.busy = false; S.msg = errText(err); S.code = ''; draw(); }); }
   }
@@ -416,6 +629,11 @@
       return x ? { ok: true, person: { first: x.first, short: x.short }, open: x.open, calls: x.calls, h: h } : call('clockLookup', code, device);
     }).catch(() => call('clockLookup', code, device));
   }
+  /** Someone whose punch is still on its way from here: in or out by that punch, not by a server that hasn't heard of it (health C05). */
+  function withQueue(code, r) {
+    const x = Q.filter(q => q.kind === 'punch' && q.code === code).pop();
+    return x && r && r.ok !== false ? Object.assign({}, r, { open: x.dir === 'in' ? { in: x.at, gig: x.gig || '', op: x.op } : null }) : r;
+  }
   /** The camera's frame, waiting up to 3 s for the first one (pressed the instant the card came up). */
   function shotSoon() {
     return new Promise(ok => { const t0 = Date.now(); (function tick() { const u = camShot(); if (u || !(S.cam || S.camStarting) || Date.now() - t0 > 3000) ok(u); else setTimeout(tick, 100); })(); });
@@ -425,7 +643,7 @@
    *  photo follows its punch. A punch that finally fails says so to the next person, in red, until someone taps OK. */
   function punch() {
     if (S.busy) return;
-    const kiosk = S.m.kind !== 'self';
+    const kiosk = S.m.kind !== 'self', tap = Date.now();   // the punch's time is this press, whenever it gets sent
     S.busy = true; S.msg = ''; draw();
     (kiosk && !S.photo ? shotSoon() : Promise.resolve(S.photo)).then(photo => {
       if (kiosk && !photo) { S.busy = false; S.msg = 'No photo: the camera isn\'t working here.'; draw(); return; }
@@ -433,49 +651,73 @@
       const pick = out ? {} : S.pick && S.pick.project !== undefined ? { project: S.project.trim() } : { gigId: S.pick ? S.pick.gigId : '' };
       const gigName = out ? w.open.gig : pick.project !== undefined ? pick.project : pick.gigId === 'shop' ? 'Shop work'
         : ((calls.filter(c => c.gigId === pick.gigId)[0] || ((S.m.gigs || []).filter(g => g.gigId === pick.gigId)[0]) || calls[0] || {}).gig || 'Shop work');
-      const at = nowStamp(), op = 'op-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-      qAdd({ kind: 'punch', op: op, code: kiosk ? S.code : '', pick: pick, photo: kiosk ? photo : (photo || ''), who: w.person.short || w.person.first, dir: out ? 'out' : 'in', at: at, tries: 0 });
-      if (w.h && S.m.codes && S.m.codes[w.h]) S.m.codes[w.h].open = out ? null : { in: at, gig: gigName };   // this iPad knows at once
+      const at = stampOf(tap), op = 'op-' + tap.toString(36) + '-' + (Math.random().toString(36).slice(2, 8) + '000000').slice(0, 6), open = out ? null : { in: at, gig: gigName, op: op };
+      // ref: the punch an out closes (its id, or the op of an in from here); keep: the server saves the tap's own time, so it can wait
+      qAdd({ kind: 'punch', op: op, code: kiosk ? S.code : '', pick: pick, photo: kiosk ? photo : (photo || ''), who: w.person.short || w.person.first, dir: out ? 'out' : 'in', at: at, tap: tap, gig: gigName,
+        ref: out ? w.open.id || w.open.op || '' : '', keep: !!S.m.taps, tries: 0 });
+      if (w.h && S.m.codes && S.m.codes[w.h]) S.m.codes[w.h].open = open;   // this iPad knows at once
+      if (!kiosk && S.m.me) S.m.me.open = open;
       S.busy = false; S.done = { direction: out ? 'out' : 'in', at: at, person: w.person.short || w.person.first, gig: gigName };
       S.who = null; camStop(); draw(); reset(3000);
     });
   }
-  const nowStamp = () => { const d = new Date(), p = n => ('0' + n).slice(-2); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+  const stampOf = ms => { const d = new Date(ms), p = n => ('0' + n).slice(-2); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
   /** The queue: punches and photos on their way, one at a time, kept on this iPad (a reload or a dropped connection loses
-   *  nothing). A refusal the office must hear about (not on the roster, paired no more…) or 8 failed tries = a failed punch. */
+   *  nothing). A refusal the office must hear about (not on the roster, paired no more…) or 8 failed tries = a failed punch.
+   *  Health C05 (2026-12-30): each send says when and which way the punch was tapped (ClockApp.gs ckTap_), so one that waited out a
+   *  sleep or no Wi-Fi is saved as tapped; no connection at all is not a failed try, it waits (keep). */
   const QK = 'bsi.clockQueue', FK = 'bsi.clockFailed';
   let Q = []; try { Q = JSON.parse(store(QK) || '[]'); if (!Array.isArray(Q)) Q = []; } catch (e) { Q = []; }
   S.failed = []; try { S.failed = JSON.parse(store(FK) || '[]'); if (!Array.isArray(S.failed)) S.failed = []; } catch (e) { S.failed = []; }
   if (fx0 && fx0.clockState && Array.isArray(fx0.clockState.failed)) S.failed = fx0.clockState.failed;   // a preview's
-  let qBusy = false;
+  let qBusy = false, qAt = 0, qRun = 0;   // qAt / qRun: when the send in flight began, and which it is (one a sleep cut off never answers)
   function qSave() {
     try { localStorage.setItem(QK, JSON.stringify(Q)); } catch (e) { try { localStorage.setItem(QK, JSON.stringify(Q.map(x => Object.assign({}, x, { photo: '' })))); } catch (e2) { /* memory only */ } }
     store(FK, JSON.stringify(S.failed.slice(-20)));
   }
   function qAdd(x) { Q.push(x); qSave(); qNext(); }
-  const FINAL = /isn't on the roster|Pick the gig|Too many wrong codes|isn't paired|switched off|Take the photo|isn't yours|too old|isn't a punch|couldn't be read|Not allowed|punch from your own/i;
+  const FINAL = /isn't on the roster|Pick the gig|Too many wrong codes|isn't paired|switched off|Take the photo|isn't yours|too old|isn't a punch|couldn't be read|Not allowed|punch from your own|needs a look/i;
+  const OFFLINE = /failed to fetch|load failed|network ?error|connection failure|network connection|internet connection/i;   // the browsers' words for no answer at all
+  /** The tap, as clockPunch takes it. A punch queued by the page before this one kept only its wall time (at). */
+  function tapOf(x) { const m = String(x.at || '').match(/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/);
+    return { dir: x.dir, at: x.tap || (m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : 0), sent: Date.now(), open: x.ref || '' }; }
+  // D4 (sweep round 3, 2026-10-18): the iPad's model once the punches are through, not after each one (a photo still to go doesn't wait)
+  function qModel(x) {
+    if (x.kind === 'punch' && !Q.some(q => q.kind === 'punch')) call('clockModel', device).then(m => { S.m = m; if (!S.who && !S.done) draw(); }).catch(() => {});
+  }
+  // The watchdog and reconnect events also start a send. Retire the previous
+  // retry whenever a send starts so each offline failure leaves only one timer.
+  let qRetry = null;
   function qNext() {
-    if (qBusy || !Q.length) return;
-    const x = Q[0]; qBusy = true;
-    const go = x.kind === 'punch' ? call('clockPunch', x.code, x.pick, x.photo && x.code ? 'later' : x.photo, device, x.op) : call('clockPunchPhoto', x.code, x.id, x.dir, x.photo, device);
+    if (!Q.length || (qBusy && Date.now() - qAt < 120000)) return;
+    if (qRetry !== null) { clearTimeout(qRetry); qRetry = null; }
+    const x = Q[0], run = ++qRun; qBusy = true; qAt = Date.now();
+    // an abandoned send can still answer beside the one that replaced it: each takes only its own item off, once
+    const mine = () => run === qRun, take = () => { const i = Q.indexOf(x); if (i > -1) Q.splice(i, 1); return i > -1; };
+    const go = x.kind === 'punch' ? call('clockPunch', x.code, x.pick, x.code ? 'later' : x.photo, device, x.op, tapOf(x)) : call('clockPunchPhoto', x.code, x.id, x.dir, x.photo, device);
     go.then(r => {
-      Q.shift();
-      if (x.kind === 'punch' && x.photo && x.code && r && r.id) Q.unshift({ kind: 'photo', code: x.code, id: r.id, dir: r.direction, photo: x.photo, who: x.who, tries: 0 });
-      qBusy = false; qSave();
-      if (x.kind === 'punch') call('clockModel', device).then(m => { S.m = m; if (!S.who && !S.done) draw(); }).catch(() => {});
+      const took = take(); if (mine()) qBusy = false;
+      if (took && x.kind === 'punch' && x.photo && x.code && r && r.id) Q.unshift({ kind: 'photo', code: x.code, id: r.id, dir: r.direction, photo: x.photo, who: x.who, tries: 0 });
+      if (took) { qSave(); qModel(x); }
       qNext();
     }).catch(err => {
-      qBusy = false; x.tries++;
+      if (!mine()) return;
+      qBusy = false; if (Q.indexOf(x) === -1) { qNext(); return; }
       const why = errText(err);
+      if (x.keep && (navigator.onLine === false || OFFLINE.test(why))) { qRetry = setTimeout(qNext, 15000); return; }
+      x.tries++;
       if (FINAL.test(why) || x.tries >= 8) {
-        Q.shift();
+        take();
         if (x.kind === 'punch') S.failed.push({ who: x.who, dir: x.dir, at: x.at, why: why });
         else if (window.console) console.warn('punch photo not saved', x.id, why);
-        qSave(); if (!S.who && !S.done) draw(); qNext();
-      } else { qSave(); setTimeout(qNext, Math.min(30000, 3000 * x.tries)); }
+        qSave(); if (!S.who && !S.done) draw(); qModel(x); qNext();
+      } else { qSave(); qRetry = setTimeout(qNext, Math.min(30000, 3000 * x.tries)); }
     });
   }
   window.addEventListener('online', () => { qBusy = false; qNext(); });
+  setInterval(qNext, 30000);   // a send cut off by sleep, or a page that opened with no connection
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; qNext();   // awake: what's waiting, and who is in now
+    if (!S.who && !S.done && !S.busy) call('clockModel', device).then(m => { S.m = m; if (!S.who && !S.done) draw(); }).catch(() => {}); });
   /** The photo, shrunk to 640 px on the long side as a JPEG (the server takes at most about 1.5 MB). */
   function shrink(file) { return new Promise((ok, bad) => { const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => { const k = Math.min(1, 640 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.8)); };
